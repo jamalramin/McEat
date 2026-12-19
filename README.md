@@ -1,146 +1,254 @@
-McEat
-McEat is a restaurant ordering website and staff dashboard built with Next.js, React, and TypeScript. Customers can browse a categorized menu, add items to a cart, place orders, create an account, and view their order history. Restaurant staff can review and update orders through a password-protected dashboard.
+# 🍔 McEat – Restaurant Ordering Website
 
-Features
-Responsive restaurant storefront
-Category-based menu filtering
-Shopping cart with quantity controls
-Customer account registration and login
-Personal order history
-Optional SMTP order confirmation emails
-Password-protected staff dashboard
-Live order status management
-SQLite database for local development
-Neon PostgreSQL support for production deployments
-Light and dark themes
-Tech Stack
-Next.js 16
-React 19
-TypeScript
-Tailwind CSS 4
-Neon Serverless PostgreSQL
-better-sqlite3
-Nodemailer
-pnpm
-Prerequisites
-Node.js 20 or newer
-pnpm 12 or newer
-SQLite support for local development
-A Neon PostgreSQL database for serverless production deployments
-Installation
-Clone the project and install dependencies:
+McEat is a modern, responsive restaurant ordering website with a customer storefront and a staff dashboard. Built with Next.js, React, and TypeScript, it allows customers to browse menus, place orders, manage their accounts, and track their order history.
 
-Start the development server:
+Restaurant staff can securely manage incoming orders and update their statuses through a password-protected dashboard.
 
-Open:
+## ✨ Features
 
-Local Database
-When DATABASE_URL is not set, McEat uses a local SQLite database.
+- 📱 Responsive restaurant storefront
+- 🍕 Categorized food menu with filtering
+- 🛒 Shopping cart with quantity controls
+- 👤 Customer registration and login
+- 📋 Personal order history
+- 📧 Optional SMTP order confirmation emails
+- 🔐 Password-protected staff dashboard
+- 📦 Live order status management
+- 🗄️ SQLite database for local development
+- ☁️ Neon PostgreSQL support for production
+- 🌙 Light and dark themes
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 16 | Full-stack framework |
+| React 19 | User interface |
+| TypeScript | Type safety |
+| Tailwind CSS 4 | Styling |
+| Neon PostgreSQL | Production database |
+| better-sqlite3 | Local database |
+| Nodemailer | Email notifications |
+| pnpm | Package manager |
+
+## 📋 Prerequisites
+
+Before installing McEat, make sure you have:
+
+- Node.js 20 or newer
+- pnpm 12 or newer
+- SQLite support for local development
+- A Neon PostgreSQL database for production deployments
+
+## 🚀 Installation
+
+**1. Clone the repository**
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd McEat
+```
+
+**2. Install dependencies**
+
+```bash
+pnpm install
+```
+
+**3. Start the development server**
+
+```bash
+pnpm dev
+```
+
+**4. Open the application**
+
+Visit:
+
+http://localhost:3000
+
+## 🗄️ Database Configuration
+
+### Local Development – SQLite
+
+When `DATABASE_URL` is not configured, McEat automatically uses SQLite.
 
 The database is created automatically at:
 
-The database directory is created automatically when the application first needs to access the database.
+```text
+data/mceat.db
+```
 
-SQLite is intended for local development or deployments with a persistent filesystem. It is not suitable for serverless platforms that use ephemeral storage or multiple application instances.
+The database directory is also created automatically when needed.
 
-Environment Variables
-Create a .env.local file in the project root.
+SQLite is intended for local development or environments with persistent storage.
 
-Database
-DATABASE_URL is optional for local development. It is required for Vercel deployments.
+### Production – Neon PostgreSQL
 
-When DATABASE_URL is present, the application uses Neon PostgreSQL instead of SQLite.
+For production deployments, McEat supports Neon Serverless PostgreSQL.
 
-Customer Authentication
-Customer passwords are hashed with scrypt. Signed, HTTP-only customer session cookies are used for account login and session authentication.
+1. Create a database at https://neon.tech
+2. Copy your database connection string.
+3. Add it to your environment variables:
 
-Admin Authentication
-Admin credentials and the admin session secret are required in production.
+```env
+DATABASE_URL=your_neon_connection_string
+```
 
-The local development defaults are:
+When `DATABASE_URL` is configured, McEat automatically uses PostgreSQL instead of SQLite.
 
-Change these credentials before deploying or sharing the application.
+## 🔑 Environment Variables
 
-Both admin and customer session cookies are currently configured to expire after 60 seconds.
+Create a `.env.local` file in the project root.
 
-SMTP Email
-Port 465 automatically uses secure TLS.
+### Database
 
-Email confirmation is sent only when:
+```env
+DATABASE_URL=your_neon_connection_string
+```
 
-The customer provides an email address
-All SMTP settings are configured
-The SMTP server accepts the message
-If an order is saved but confirmation email delivery fails, the order remains available in the staff dashboard.
+Optional for local SQLite development. Required for Vercel deployments.
 
-Never expose secrets through variables beginning with NEXT_PUBLIC_.
+### Admin Authentication
 
-Application Routes
-Customer-Facing Pages
-/ - Restaurant storefront, menu, and shopping cart
-/account - Customer registration, login, profile, and order history
-Staff Dashboard
-/admin - Staff login and order management dashboard
-API Routes
-POST /api/orders - Create an order
-POST /api/auth/register - Register a customer
-POST /api/auth/login - Sign in a customer
-GET /api/auth/session - Check the customer session
-DELETE /api/auth/session - Sign out a customer
-GET /api/account - Read the customer profile and order history
-POST /api/admin/login - Sign in a staff member
-GET /api/admin/session - Check the admin session
-DELETE /api/admin/session - Sign out a staff member
-GET /api/admin/orders - List all orders
-PATCH /api/admin/orders - Update an order status
-Order Statuses
-pending
-confirmed
-preparing
-ready
-completed
-cancelled
-Menu Customization
-Menu items and categories are defined in:
+```env
+ADMIN_USERNAME=your_admin_username
+ADMIN_PASSWORD=your_strong_admin_password
+ADMIN_SESSION_SECRET=your_unique_admin_session_secret
+```
 
-Each menu item can include:
+### Customer Authentication
 
-An ID
-A name
-A description
-A price
-A category
-An Unsplash image identifier
-An optional badge
-Restaurant Information
-Restaurant address, opening hours, and other business details are currently defined in:
+```env
+CUSTOMER_SESSION_SECRET=your_unique_customer_session_secret
+```
 
-Replace the sample information with your actual business details before launch.
+### SMTP Email (Optional)
 
-Production Deployment
-Build the application:
+Configure SMTP variables if you want customers to receive order confirmation emails.
 
-Start the production server:
+Use your SMTP provider's host, port, username, password, and sender address according to the application's configuration.
 
-For Vercel deployment:
+**Important:** Never expose private credentials through variables beginning with `NEXT_PUBLIC_`.
 
-Create a Neon PostgreSQL database.
-Set DATABASE_URL.
-Set the admin username and password.
-Set unique admin and customer session secrets.
-Configure SMTP variables if order confirmation emails are required.
-Deploy the project.
-Scripts
-Checks
-Run linting:
+## 🔐 Authentication & Security
 
-Create a production build:
+- Customer passwords are hashed using `scrypt`.
+- Customer sessions use signed, HTTP-only cookies.
+- Staff access is protected by admin authentication.
+- Admin credentials and session secrets are required in production.
+- Admin and customer session cookies currently expire after 60 seconds.
 
-Security Notes
-Do not commit .env.local
-Use strong, unique session secrets
-Use a strong production admin password
-Do not expose SMTP credentials
-Use HTTPS in production
-Rotate secrets if they may have been exposed
-Change all development-only credentials before deployment
+Change all development credentials before deploying the application.
+
+## 📂 Application Routes
+
+### Customer Pages
+
+| Route | Description |
+|---|---|
+| `/` | Restaurant storefront, menu and shopping cart |
+| `/account` | Registration, login, profile and order history |
+
+### Staff Dashboard
+
+| Route | Description |
+|---|---|
+| `/admin` | Staff login and order management |
+
+### API Routes
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/orders` | Create an order |
+| POST | `/api/auth/register` | Register a customer |
+| POST | `/api/auth/login` | Customer login |
+| GET | `/api/auth/session` | Check customer session |
+| DELETE | `/api/auth/session` | Customer logout |
+| GET | `/api/account` | Customer profile and order history |
+| POST | `/api/admin/login` | Staff login |
+| GET | `/api/admin/session` | Check admin session |
+| DELETE | `/api/admin/session` | Staff logout |
+| GET | `/api/admin/orders` | List all orders |
+| PATCH | `/api/admin/orders` | Update order status |
+
+## 📦 Order Statuses
+
+Orders can have the following statuses:
+
+- `pending`
+- `confirmed`
+- `preparing`
+- `ready`
+- `completed`
+- `cancelled`
+
+## 🍽️ Customizing the Menu
+
+Menu items and categories are defined in the project's menu configuration file.
+
+Each menu item can contain:
+
+- ID
+- Name
+- Description
+- Price
+- Category
+- Unsplash image identifier
+- Optional badge
+
+## 🏪 Restaurant Information
+
+Restaurant details such as address, opening hours, and other business information are defined in the project's restaurant configuration file.
+
+Replace the sample information with your actual restaurant details before launch.
+
+## ☁️ Production Deployment – Vercel
+
+McEat can be deployed using Vercel.
+
+**Deployment steps:**
+
+1. Push your project to GitHub.
+2. Import the repository into https://vercel.com
+3. Create a Neon PostgreSQL database.
+4. Configure the following environment variables in Vercel:
+   - `DATABASE_URL`
+   - `ADMIN_USERNAME`
+   - `ADMIN_PASSWORD`
+   - `ADMIN_SESSION_SECRET`
+   - `CUSTOMER_SESSION_SECRET`
+   - SMTP variables (optional)
+5. Deploy the application.
+
+**Important:** Vercel deployments must use Neon PostgreSQL because serverless deployments do not provide reliable persistent local SQLite storage.
+
+## ⚙️ Available Scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start development server |
+| `pnpm build` | Create production build |
+| `pnpm start` | Start production server |
+| `pnpm lint` | Run linting checks |
+
+## 🔒 Security Notes
+
+- Never commit `.env.local` to GitHub.
+- Use strong, unique session secrets.
+- Use a strong production admin password.
+- Never expose SMTP credentials.
+- Always use HTTPS in production.
+- Rotate credentials if they may have been exposed.
+- Replace all development-only credentials before deployment.
+
+## 👨‍💻 Developer
+
+**Project:** McEat  
+**Type:** Full-Stack Restaurant Ordering Website  
+**Framework:** Next.js  
+**Language:** TypeScript
+
+---
+
+⭐ If you like this project, consider giving the repository a star!
